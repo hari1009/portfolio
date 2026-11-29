@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Hari Ram S — Lead Software Engineer & AI Platform Architect</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 32px; margin-bottom: 36px; }
+    .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    h1 { margin: 8px 0 12px; font-size: 2.3rem; line-height: 1.15; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 760px; margin: 0 0 20px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn:hover { opacity: 0.9; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .metric-val { font-size: 1.75rem; font-weight: 700; color: var(--accent); }
+    .metric-label { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+
+    h2 {
+      font-size: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin: 40px 0 20px;
+    }
+    .job {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .job-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .job-title { font-weight: 700; font-size: 1.08rem; }
+    .job-meta { color: var(--muted); font-size: 0.9rem; }
+    .job-section { font-weight: 600; color: var(--accent); margin: 14px 0 6px; font-size: 0.95rem; }
+    ul { margin: 6px 0 0; padding-left: 20px; color: #e2e8f0; }
+    li { margin-bottom: 6px; font-size: 0.95rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .skill-box h3 { margin: 0 0 10px; font-size: 0.98rem; color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--accent-soft);
+      color: #bae6fd;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.88rem; text-align: center; }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .container { padding: 0; max-width: 100%; }
+      .job, .metric-card, .skill-box { background: #fff; border: 1px solid #ddd; break-inside: avoid; }
+      .metric-val, .eyebrow, .job-section, .skill-box h3 { color: #0369a1; }
+      .tag { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+      li, .subtitle, .job-meta { color: #334155; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Lead Software Engineer · AI Platform & Distributed Systems Architect</div>
+      <h1>Sri Hari Ram S</h1>
+      <p class="subtitle">
+        9+ years designing and scaling enterprise AI platforms, production MCP servers, governed LLM orchestration,
+        hybrid RAG search engines, and zero-trust distributed systems on AWS and Kubernetes. Based in Bangalore, India.
+      </p>
+      <div class="links no-print">
+        <a class="btn primary" href="mailto:Srihariram1009@gmail.com">Srihariram1009@gmail.com</a>
+        <a class="btn" href="https://linkedin.com/in/sri-hari-ram-s-61841811a" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/hari1009" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div class="metric-card">
+        <div class="metric-val">92%</div>
+        <div class="metric-label">Reduction in analyst data discovery time via Unified Catalog</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">85%</div>
+        <div class="metric-label">Faster self-service data access provisioning</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">85,000+</div>
+        <div class="metric-label">Enterprise documents indexed in hybrid Search & RAG</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">0</div>
+        <div class="metric-label">Unauthorised access incidents on production MCP servers</div>
+      </div>
+    </section>
+
+    <h2>Experience & Architectural Impact</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Eli Lilly — Senior Software Engineer II (Tech Lead)</div>
+        <div class="job-meta">Nov 2022 – Present</div>
+      </div>
+      <div class="job-meta">Leading 3–5 engineers across two enterprise-wide AI platforms adopted across multiple business units.</div>
+
+      <div class="job-section">AI Platform, Knowledge Graph & LLM Orchestration</div>
+      <ul>
+        <li>Architected and deployed production-grade MCP servers on Kubernetes with policy-controlled tool execution, maintaining zero unauthorised access incidents post-launch.</li>
+        <li>Scaled a governed conversational Unified Catalog across enterprise data products, cutting analyst time-to-data by 92% and accelerating provisioning by 85%.</li>
+        <li>Built a Neo4j knowledge graph modeling schemas, lineage, and access controls to power semantic dependency discovery via MCP tools, alongside a governed NL-to-SQL workflow backed by RDS, Redshift, OpenSearch, Databricks, and Fabric metadata.</li>
+      </ul>
+
+      <div class="job-section">Enterprise Search & RAG (Spotlight Award Winner)</div>
+      <ul>
+        <li>Scaled fault-tolerant RAG and real-time text extraction pipelines on OpenSearch and AWS SQS across 85,000+ enterprise documents.</li>
+        <li>Engineered hybrid search combining Reciprocal Rank Fusion (RRF), synonym graphs, and lemmatisation with OpenSearch ML connectors and Product Quantisation (PQ) for memory-efficient vector search.</li>
+        <li>Automated fine-grained index access control via JWKS role mapping for strictly authorised retrieval.</li>
+      </ul>
+
+      <div class="job-section">Zero-Trust Security, Observability & DevOps</div>
+      <ul>
+        <li>Implemented fine-grained ReBAC, ABAC, and RBAC using Open Policy Agent (OPA) and OpenFGA across MCP tool invocations, fed by an automated metadata & Microsoft Graph ingestion service.</li>
+        <li>Built end-to-end OpenTelemetry distributed tracing, Grafana dashboards, and CI/CD pipelines using GitHub Actions and AWS CloudFormation. Recognised as Impact Player for 2 consecutive quarters.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Thoughtworks — Software Engineer (Consultant – GAP Inc)</div>
+        <div class="job-meta">Dec 2020 – Oct 2022</div>
+      </div>
+      <ul>
+        <li>Architected a unified Product Information Management (PIM) platform consolidating global inventory and product data.</li>
+        <li>Built event-driven ingestion pipelines using Apache Kafka and PostgreSQL with multi-threaded consumers, plus low-latency HBase microservices for real-time shipping and inventory events.</li>
+        <li>Implemented circuit breakers, exponential retry logic, and asynchronous Kafka messaging under strict TDD practices.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Blackstraw AI — Full Stack Engineer (Consultant – NielsenIQ)</div>
+        <div class="job-meta">Oct 2019 – Dec 2020</div>
+      </div>
+      <ul>
+        <li>Led migration from monolithic APIs to modular microservices with end-to-end encryption in transit and at rest.</li>
+        <li>Built real-time shopper analytics dashboards and integrated Google Dialogflow NLP chatbots for conversational product lookup.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Kaspon Techworks — Software Engineer</div>
+        <div class="job-meta">Jul 2017 – Oct 2019</div>
+      </div>
+      <ul>
+        <li>Developed full-stack backend APIs and responsive UI workflows for a multi-tenant enterprise HRMS platform.</li>
+      </ul>
+    </div>
+
+    <h2>Technical Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-box">
+        <h3>AI & Search</h3>
+        <div class="tags">
+          <span class="tag">LLM Orchestration</span><span class="tag">Claude</span><span class="tag">MCP</span>
+          <span class="tag">RAG Pipelines</span><span class="tag">OpenSearch</span><span class="tag">Vector Search</span>
+          <span class="tag">Product Quantisation</span><span class="tag">Hybrid Search (RRF)</span>
+          <span class="tag">Neo4j</span><span class="tag">NLP</span><span class="tag">Dialogflow</span>
+        </div>
+      </div>
+      <div class="skill-box">
+        <h3>Backend & Data</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Go</span><span class="tag">FastAPI</span><span class="tag">FastMCP</span>
+          <span class="tag">Apache Kafka</span><span class="tag">HBase</span><span class="tag">PostgreSQL</span>
+          <span class="tag">Databricks</span><span class="tag">Fabric</span><span class="tag">Redshift</span><span class="tag">TDD</span>
+        </div>
+      </div>
+      <div class="skill-box">
+        <h3>Cloud & DevOps</h3>
+        <div class="tags">
+          <span class="tag">AWS (S3, SQS, RDS, ECS, Lambda, Glue)</span><span class="tag">CloudFormation</span>
+          <span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure</span>
+        </div>
+      </div>
+      <div class="skill-box">
+        <h3>Zero-Trust Security & Observability</h3>
+        <div class="tags">
+          <span class="tag">OpenFGA</span><span class="tag">Open Policy Agent (OPA)</span><span class="tag">JWKS</span>
+          <span class="tag">ReBAC / ABAC / RBAC</span><span class="tag">Microsoft Graph</span>
+          <span class="tag">OpenTelemetry</span><span class="tag">Grafana</span>
+        </div>
+      </div>
+    </div>
+
+    <h2>Education & Recognition</h2>
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">B.Tech in Computer Science & Engineering — Karunya University</div>
+        <div class="job-meta">May 2013 – May 2017 · GPA: 7.5</div>
+      </div>
+      <div class="job-meta">Awards: Eli Lilly Spotlight Award (Enterprise Search & RAG) · 2x Consecutive Impact Player · Languages: English (C2), Tamil (Native)</div>
+    </div>
+
+    <footer>
+      Sri Hari Ram S · <a href="mailto:Srihariram1009@gmail.com" style="color: var(--accent);">Srihariram1009@gmail.com</a> · +91 9597349278
+    </footer>
+  </div>
+</body>
+</html>
