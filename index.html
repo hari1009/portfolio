@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sri Hari Ram S — Lead Software Engineer & AI Platform Architect</title>
+  <title>Sri Hari Ram S — Lead Software Engineer &amp; AI Platform Architect</title>
   <style>
     :root {
       --bg: #0f172a;
       --surface: #1e293b;
+      --surface-alt: #162033;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -22,14 +23,23 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .container { max-width: 920px; margin: 0 auto; padding: 48px 24px 80px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
     header { border-bottom: 1px solid var(--border); padding-bottom: 32px; margin-bottom: 36px; }
-    .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
-    h1 { margin: 8px 0 12px; font-size: 2.3rem; line-height: 1.15; }
-    .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 760px; margin: 0 0 20px; }
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 8px 0 12px; font-size: 2.35rem; line-height: 1.15; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 780px; margin: 0 0 14px; }
+    .meta-note { color: #cbd5e1; font-size: 0.9rem; margin: 0 0 22px; }
     .links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       padding: 9px 16px;
       border-radius: 8px;
       font-size: 0.9rem;
@@ -39,9 +49,16 @@
       color: var(--text);
       background: var(--surface);
       cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
     }
     .btn.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
-    .btn:hover { opacity: 0.9; }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
     .metrics {
       display: grid;
@@ -64,19 +81,54 @@
       padding-bottom: 8px;
       margin: 40px 0 20px;
     }
-    .job {
+    .job, .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 22px;
       margin-bottom: 18px;
     }
-    .job-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .job-title { font-weight: 700; font-size: 1.08rem; }
-    .job-meta { color: var(--muted); font-size: 0.9rem; }
+    .job-header, .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .job-title, .project-title { font-weight: 700; font-size: 1.08rem; }
+    .job-meta, .project-meta { color: var(--muted); font-size: 0.9rem; }
     .job-section { font-weight: 600; color: var(--accent); margin: 14px 0 6px; font-size: 0.95rem; }
     ul { margin: 6px 0 0; padding-left: 20px; color: #e2e8f0; }
     li { margin-bottom: 6px; font-size: 0.95rem; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .project-card { margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .project-card p { color: #cbd5e1; font-size: 0.92rem; margin: 8px 0 14px; }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .project-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .project-link:hover { text-decoration: underline; }
+    .projects-footer {
+      margin-top: 16px;
+      text-align: right;
+    }
 
     .skills-grid {
       display: grid;
@@ -98,15 +150,19 @@
       border-radius: 6px;
       font-size: 0.82rem;
     }
-    footer { margin-top: 48px; color: var(--muted); font-size: 0.88rem; text-align: center; }
+    footer { margin-top: 52px; color: var(--muted); font-size: 0.88rem; text-align: center; }
 
     @media print {
       body { background: #fff; color: #111; }
       .container { padding: 0; max-width: 100%; }
-      .job, .metric-card, .skill-box { background: #fff; border: 1px solid #ddd; break-inside: avoid; }
-      .metric-val, .eyebrow, .job-section, .skill-box h3 { color: #0369a1; }
+      .job, .metric-card, .skill-box, .project-card {
+        background: #fff;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+      }
+      .metric-val, .eyebrow, .job-section, .skill-box h3, .project-link { color: #0369a1; }
       .tag { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
-      li, .subtitle, .job-meta { color: #334155; }
+      li, .subtitle, .job-meta, .project-card p { color: #334155; }
       .no-print { display: none; }
     }
   </style>
@@ -114,32 +170,40 @@
 <body>
   <div class="container">
     <header>
-      <div class="eyebrow">Lead Software Engineer · AI Platform & Distributed Systems Architect</div>
+      <div class="eyebrow">Lead Software Engineer · AI Platform &amp; Distributed Systems Architect</div>
       <h1>Sri Hari Ram S</h1>
       <p class="subtitle">
         9+ years designing and scaling enterprise AI platforms, production MCP servers, governed LLM orchestration,
-        hybrid RAG search engines, and zero-trust distributed systems on AWS and Kubernetes. Based in Bangalore, India.
+        hybrid search &amp; RAG (~2M documents / 8M+ vectors), and zero-trust distributed systems on AWS and Kubernetes.
+      </p>
+      <p class="meta-note">
+        Based in Bangalore, India · Open to European relocation (Denmark / Nordics / EU, visa sponsorship) · 2-month notice
       </p>
       <div class="links no-print">
         <a class="btn primary" href="mailto:Srihariram1009@gmail.com">Srihariram1009@gmail.com</a>
         <a class="btn" href="https://linkedin.com/in/sri-hari-ram-s-61841811a" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/hari1009" target="_blank" rel="noopener">GitHub</a>
-        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+        <a class="btn" href="https://github.com/hari1009" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <!-- Place your static CV PDF at ./Sri_Hari_Ram_S_CV.pdf in the repo root for direct download -->
+        <a class="btn" href="./Sri_Hari_Ram_S_CV.pdf" download>Download CV (PDF)</a>
+        <button class="btn" onclick="window.print()">Print / Save View</button>
       </div>
     </header>
 
-    <section class="metrics">
+    <section class="metrics" aria-label="Key Career Metrics">
       <div class="metric-card">
         <div class="metric-val">92%</div>
-        <div class="metric-label">Reduction in analyst data discovery time via Unified Catalog</div>
+        <div class="metric-label">Faster analyst data discovery via governed Unified Catalog</div>
       </div>
       <div class="metric-card">
         <div class="metric-val">85%</div>
         <div class="metric-label">Faster self-service data access provisioning</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">85,000+</div>
-        <div class="metric-label">Enterprise documents indexed in hybrid Search & RAG</div>
+        <div class="metric-val">~2M Docs</div>
+        <div class="metric-label">Indexed across 8M+ vectors in hybrid Search &amp; RAG</div>
       </div>
       <div class="metric-card">
         <div class="metric-val">0</div>
@@ -147,112 +211,171 @@
       </div>
     </section>
 
-    <h2>Experience & Architectural Impact</h2>
+    <h2>Experience &amp; Architectural Impact</h2>
 
     <div class="job">
       <div class="job-header">
         <div class="job-title">Eli Lilly — Senior Software Engineer II (Tech Lead)</div>
-        <div class="job-meta">Nov 2022 – Present</div>
+        <div class="job-meta">Nov 2022 – Present · Bangalore, India</div>
       </div>
-      <div class="job-meta">Leading 3–5 engineers across two enterprise-wide AI platforms adopted across multiple business units.</div>
+      <div class="job-meta">
+        Technical lead and platform architect guiding engineers across two enterprise-wide AI platforms adopted across multiple business units.
+      </div>
 
-      <div class="job-section">AI Platform, Knowledge Graph & LLM Orchestration</div>
+      <div class="job-section">AI Platform, Knowledge Graph &amp; LLM Orchestration</div>
       <ul>
-        <li>Architected and deployed production-grade MCP servers on Kubernetes with policy-controlled tool execution, maintaining zero unauthorised access incidents post-launch.</li>
-        <li>Scaled a governed conversational Unified Catalog across enterprise data products, cutting analyst time-to-data by 92% and accelerating provisioning by 85%.</li>
-        <li>Built a Neo4j knowledge graph modeling schemas, lineage, and access controls to power semantic dependency discovery via MCP tools, alongside a governed NL-to-SQL workflow backed by RDS, Redshift, OpenSearch, Databricks, and Fabric metadata.</li>
+        <li>Architected and deployed production-grade Model Context Protocol (MCP) servers on Kubernetes with policy-controlled tool execution, maintaining zero unauthorised access incidents post-launch.</li>
+        <li>Scaled a governed conversational Unified Catalog across enterprise data products, cutting analyst time-to-data by 92% and accelerating provisioning by 85%, saving thousands of hours annually.</li>
+        <li>Built a contextual Neo4j knowledge graph modeling schemas, lineage, and access controls for semantic dependency discovery via MCP tools, alongside a governed NL-to-SQL workflow pulling metadata from RDS, Redshift, OpenSearch, Databricks, and Fabric.</li>
       </ul>
 
-      <div class="job-section">Enterprise Search & RAG (Spotlight Award Winner)</div>
+      <div class="job-section">Enterprise Search &amp; RAG (Spotlight Award Winner)</div>
       <ul>
-        <li>Scaled fault-tolerant RAG and real-time text extraction pipelines on OpenSearch and AWS SQS across 85,000+ enterprise documents.</li>
-        <li>Engineered hybrid search combining Reciprocal Rank Fusion (RRF), synonym graphs, and lemmatisation with OpenSearch ML connectors and Product Quantisation (PQ) for memory-efficient vector search.</li>
-        <li>Automated fine-grained index access control via JWKS role mapping for strictly authorised retrieval.</li>
+        <li>Scaled fault-tolerant RAG and real-time text extraction pipelines on OpenSearch and AWS SQS across ~2 million enterprise documents (8M+ vectors).</li>
+        <li>Engineered hybrid search combining Reciprocal Rank Fusion (RRF), normalisation processors, synonym graphs, and lemmatisation with OpenSearch ML connectors and Product Quantisation (PQ) to reduce vector memory footprint and infrastructure costs.</li>
+        <li>Automated fine-grained index access control via JWKS role mapping for strictly authorised document retrieval.</li>
       </ul>
 
-      <div class="job-section">Zero-Trust Security, Observability & DevOps</div>
+      <div class="job-section">Zero-Trust Security, Observability &amp; DevOps</div>
       <ul>
-        <li>Implemented fine-grained ReBAC, ABAC, and RBAC using Open Policy Agent (OPA) and OpenFGA across MCP tool invocations, fed by an automated metadata & Microsoft Graph ingestion service.</li>
-        <li>Built end-to-end OpenTelemetry distributed tracing, Grafana dashboards, and CI/CD pipelines using GitHub Actions and AWS CloudFormation. Recognised as Impact Player for 2 consecutive quarters.</li>
+        <li>Implemented fine-grained ReBAC, ABAC, and RBAC using Open Policy Agent (OPA) and OpenFGA across MCP tool invocations, fed by an automated metadata ingestion service from S3, Azure Blob, RDS, Redshift, and Microsoft Graph API (SharePoint / Entra identity).</li>
+        <li>Established end-to-end OpenTelemetry distributed tracing and Grafana dashboards monitoring LLM token latency, pipeline health, and blocked access attempts; automated deployments via GitHub Actions CI/CD and AWS CloudFormation. Recognised as Impact Player for 2 consecutive quarters.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-header">
         <div class="job-title">Thoughtworks — Software Engineer (Consultant – GAP Inc)</div>
-        <div class="job-meta">Dec 2020 – Oct 2022</div>
+        <div class="job-meta">Dec 2020 – Oct 2022 · Bangalore, India</div>
       </div>
       <ul>
-        <li>Architected a unified Product Information Management (PIM) platform consolidating global inventory and product data.</li>
-        <li>Built event-driven ingestion pipelines using Apache Kafka and PostgreSQL with multi-threaded consumers, plus low-latency HBase microservices for real-time shipping and inventory events.</li>
-        <li>Implemented circuit breakers, exponential retry logic, and asynchronous Kafka messaging under strict TDD practices.</li>
+        <li>Architected a unified Product Information Management (PIM) platform consolidating global inventory and product data for retail UI and downstream consumers.</li>
+        <li>Built high-throughput event-driven ingestion pipelines using Apache Kafka and PostgreSQL with multi-threaded consumers, plus low-latency HBase microservices for real-time shipping updates and order confirmations.</li>
+        <li>Implemented circuit breakers, exponential retry logic, and asynchronous Kafka messaging under strict Test-Driven Development (TDD) practices.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-header">
         <div class="job-title">Blackstraw AI — Full Stack Engineer (Consultant – NielsenIQ)</div>
-        <div class="job-meta">Oct 2019 – Dec 2020</div>
+        <div class="job-meta">Oct 2019 – Dec 2020 · Chennai, India</div>
       </div>
       <ul>
-        <li>Led migration from monolithic APIs to modular microservices with end-to-end encryption in transit and at rest.</li>
-        <li>Built real-time shopper analytics dashboards and integrated Google Dialogflow NLP chatbots for conversational product lookup.</li>
+        <li>Led migration from monolithic APIs to modular microservices with end-to-end encryption in transit and at rest for sensitive shopper data.</li>
+        <li>Built real-time shopper analytics dashboards streaming in-store behaviour into sales reporting and integrated Google Dialogflow NLP chatbots for conversational product lookup.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-header">
         <div class="job-title">Kaspon Techworks — Software Engineer</div>
-        <div class="job-meta">Jul 2017 – Oct 2019</div>
+        <div class="job-meta">Jul 2017 – Oct 2019 · Chennai, India</div>
       </div>
       <ul>
-        <li>Developed full-stack backend APIs and responsive UI workflows for a multi-tenant enterprise HRMS platform.</li>
+        <li>Designed and developed full-stack backend APIs and responsive web workflows for a multi-tenant enterprise HRMS platform covering payroll visibility, leave workflows, and workforce scheduling.</li>
       </ul>
+    </div>
+
+    <h2>Selected Personal Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div>
+          <div class="project-header">
+            <div class="project-title">Fused Quantized Kernel &amp; Roofline Profiler</div>
+            <span class="project-meta">Mojo · Python · GPU</span>
+          </div>
+          <p>
+            Custom GPU kernel optimization, FP4/INT4 quantization and calibration pipelines, and roofline/Pareto inference profiling analyzing compute vs. memory bandwidth bottlenecks.
+          </p>
+        </div>
+        <div>
+          <div class="tags" style="margin-bottom: 12px;">
+            <span class="tag">Mojo</span><span class="tag">FP4 / INT4</span><span class="tag">PyTorch</span><span class="tag">Roofline Analysis</span>
+          </div>
+          <a class="project-link" href="https://github.com/hari1009/mojo-fused-norms-attn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>hari1009/mojo-fused-norms-attn</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Duplicate this card block for each additional GitHub project you publish -->
+      <div class="project-card">
+        <div>
+          <div class="project-header">
+            <div class="project-title">Additional Open-Source &amp; Systems Builds</div>
+            <span class="project-meta">Go · Python · Distributed Systems</span>
+          </div>
+          <p>
+            Personal engineering builds hosted on GitHub spanning high-throughput data pipelines, MCP/agentic tooling, and low-level performance benchmarks.
+          </p>
+        </div>
+        <div>
+          <div class="tags" style="margin-bottom: 12px;">
+            <span class="tag">Go</span><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">Systems</span>
+          </div>
+          <a class="project-link" href="https://github.com/hari1009?tab=repositories" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>hari1009 (All Repositories)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-footer no-print">
+      <a class="project-link" href="https://github.com/hari1009?tab=repositories" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>View all repositories on GitHub &rarr;</span>
+      </a>
     </div>
 
     <h2>Technical Stack</h2>
     <div class="skills-grid">
       <div class="skill-box">
-        <h3>AI & Search</h3>
+        <h3>AI, Search &amp; Graph</h3>
         <div class="tags">
-          <span class="tag">LLM Orchestration</span><span class="tag">Claude</span><span class="tag">MCP</span>
-          <span class="tag">RAG Pipelines</span><span class="tag">OpenSearch</span><span class="tag">Vector Search</span>
-          <span class="tag">Product Quantisation</span><span class="tag">Hybrid Search (RRF)</span>
-          <span class="tag">Neo4j</span><span class="tag">NLP</span><span class="tag">Dialogflow</span>
+          <span class="tag">Agentic AI</span><span class="tag">LLM Orchestration</span><span class="tag">Claude</span>
+          <span class="tag">MCP</span><span class="tag">FastMCP</span><span class="tag">RAG Pipelines</span>
+          <span class="tag">OpenSearch</span><span class="tag">Vector Search</span><span class="tag">Product Quantisation</span>
+          <span class="tag">Hybrid Search (RRF)</span><span class="tag">Neo4j</span><span class="tag">NLP</span><span class="tag">Dialogflow</span>
         </div>
       </div>
       <div class="skill-box">
-        <h3>Backend & Data</h3>
+        <h3>Backend &amp; Distributed Data</h3>
         <div class="tags">
-          <span class="tag">Python</span><span class="tag">Go</span><span class="tag">FastAPI</span><span class="tag">FastMCP</span>
+          <span class="tag">Python</span><span class="tag">Go</span><span class="tag">FastAPI</span>
           <span class="tag">Apache Kafka</span><span class="tag">HBase</span><span class="tag">PostgreSQL</span>
-          <span class="tag">Databricks</span><span class="tag">Fabric</span><span class="tag">Redshift</span><span class="tag">TDD</span>
+          <span class="tag">Databricks</span><span class="tag">Fabric</span><span class="tag">Redshift</span>
+          <span class="tag">SQL / NoSQL</span><span class="tag">Multi-threading</span><span class="tag">TDD</span>
         </div>
       </div>
       <div class="skill-box">
-        <h3>Cloud & DevOps</h3>
+        <h3>Cloud, Containers &amp; DevOps</h3>
         <div class="tags">
-          <span class="tag">AWS (S3, SQS, RDS, ECS, Lambda, Glue)</span><span class="tag">CloudFormation</span>
-          <span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure</span>
+          <span class="tag">AWS (S3, SQS, RDS, ElastiCache, OpenSearch, ECS, ECR, Lambda, Glue)</span>
+          <span class="tag">CloudFormation</span><span class="tag">Azure Blob</span><span class="tag">Kubernetes</span>
+          <span class="tag">Docker</span><span class="tag">GitHub Actions CI/CD</span>
         </div>
       </div>
       <div class="skill-box">
-        <h3>Zero-Trust Security & Observability</h3>
+        <h3>Security, Auth &amp; Observability</h3>
         <div class="tags">
-          <span class="tag">OpenFGA</span><span class="tag">Open Policy Agent (OPA)</span><span class="tag">JWKS</span>
-          <span class="tag">ReBAC / ABAC / RBAC</span><span class="tag">Microsoft Graph</span>
-          <span class="tag">OpenTelemetry</span><span class="tag">Grafana</span>
+          <span class="tag">OpenFGA</span><span class="tag">Open Policy Agent (OPA)</span>
+          <span class="tag">OAuth / OIDC</span><span class="tag">JWKS</span><span class="tag">ReBAC / ABAC / RBAC</span>
+          <span class="tag">Microsoft Graph / Entra</span><span class="tag">OpenTelemetry</span><span class="tag">Grafana</span>
         </div>
       </div>
     </div>
 
-    <h2>Education & Recognition</h2>
+    <h2>Education, Languages &amp; Recognition</h2>
     <div class="job">
       <div class="job-header">
-        <div class="job-title">B.Tech in Computer Science & Engineering — Karunya University</div>
+        <div class="job-title">B.Tech in Computer Science &amp; Engineering — Karunya University</div>
         <div class="job-meta">May 2013 – May 2017 · GPA: 7.5</div>
       </div>
-      <div class="job-meta">Awards: Eli Lilly Spotlight Award (Enterprise Search & RAG) · 2x Consecutive Impact Player · Languages: English (C2), Tamil (Native)</div>
+      <div class="job-meta">
+        Awards: Eli Lilly Spotlight Award (Enterprise Search &amp; RAG) · 2x Consecutive Impact Player · Languages: English (C2), Tamil (Native)
+      </div>
     </div>
 
     <footer>
